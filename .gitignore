@@ -26,7 +26,6 @@ node_modules
 
 # IDEs
 /.idea
-/.vscode/launch.json
 /*.iml
 /.vs
 *.swo
@@ -51,3 +50,4 @@ testem.log
 *.log
 .ng-dev.user*
 .husky/_
+config.bat
