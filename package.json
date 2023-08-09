@@ -17,10 +17,10 @@
     "postinstall": "patch-package --patch-dir tools/postinstall/patches && node tools/postinstall/apply-patches.js",
     "ng-dev": "ts-node --esm --project .ng-dev/tsconfig.json --transpile-only node_modules/@angular/ng-dev/bundles/cli.mjs",
     "ng-dev:stamp": "yarn -s ng-dev release build-env-stamp --additional-stamping-script=tools/bazel-additional-stamp.mjs",
-    "build": "ts-node --esm --project scripts/tsconfig.json ./scripts/build-packages-dist-main.mts",
-    "build-docs-content": "ts-node --esm --project scripts/tsconfig.json ./scripts/build-docs-content-main.mts",
-    "build-and-check-release-output": "ts-node --esm --project scripts/tsconfig.json scripts/build-and-check-release-output.mts",
-    "dev-app": "ibazel run //src/dev-app:devserver",
+    "build": "node init && ts-node --esm --project scripts/tsconfig.json ./scripts/build-packages-dist-main.mts",
+    "build-docs-content": "node init && ts-node --esm --project scripts/tsconfig.json ./scripts/build-docs-content-main.mts",
+    "build-and-check-release-output": "node init && ts-node --esm --project scripts/tsconfig.json scripts/build-and-check-release-output.mts",
+    "dev-app": "node init && ibazel run //src/dev-app:devserver",
     "test": "node ./scripts/run-component-tests.js",
     "test-local": "yarn -s test --local",
     "test-firefox": "yarn -s test --firefox",
@@ -55,7 +55,7 @@
     "ci-notify-slack-failure": "ts-node --esm --project scripts/tsconfig.json scripts/circleci/notify-slack-job-failure.mts",
     "prepare": "husky install"
   },
-  "version": "16.1.7",
+  "version": "16.1.8",
   "dependencies": {
     "@angular/animations": "^16.1.1",
     "@angular/common": "^16.1.1",
