@@ -1,7 +1,7 @@
 {
   "name": "caretaker-firebase-functions",
   "scripts": {
-    "build": "tsc",
+    "build": "node init && tsc",
     "serve": "yarn build && firebase emulators:start --only functions --project test-jperrott",
     "deploy": "yarn build && firebase deploy --only functions --project test-jperrott"
   },
